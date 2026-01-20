@@ -74,3 +74,31 @@ class MovieCollection:
 
     def __str__(self):
         return f"Коллекция '{self.name}' содержит {len(self.movies)} фильмов."
+    # Создаем коллекцию
+my_collection = MovieCollection("Мои любимые фильмы")
+
+# Создаем фильмы
+film1 = Movie("Начало", "Кристофер Нолан", 2010, "фантастика")
+film2 = Movie("Крестный отец", "Фрэнсис Форд Коппола", 1972, "драма")
+
+# Добавляем в коллекцию
+my_collection.add_movie(film1)
+my_collection.add_movie(film2)
+
+# Оцениваем фильмы
+my_collection.rate_movie("Начало", 9)
+my_collection.rate_movie("Крестный отец", 10)
+
+# Получаем статистику
+stats = my_collection.get_stats()
+print(f"Всего фильмов: {stats['total_movies']}")
+print(f"Количество оцененных фильмов: {stats['rated_movies']}")
+print(f"Средний рейтинг: {stats['average_rating']:.2f}")
+print(f"Самый популярный жанр: {stats['most_common_genre']}")
+print(f"Количество высоких оценок (≥ 8): {stats['high_rated_count']}")
+
+# Ищем фильмы по жанру
+fantasy_movies = my_collection.get_movies_by_genre("фантастика")
+print("Фильмы жанра 'фантастика':")
+for movie in fantasy_movies:
+    print(movie)
